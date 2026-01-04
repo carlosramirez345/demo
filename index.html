@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Café Aroma | Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            -webkit-tap-highlight-color: transparent; 
+            background-color: #f0f2f5;
+            overflow-x: hidden;
+        }
+
+        /* --- FONDO MESH --- */
+        .mesh-background {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: 
+                radial-gradient(at 0% 0%, rgba(251, 146, 60, 0.4) 0px, transparent 50%), 
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.4) 0px, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.4) 0px, transparent 50%), 
+                radial-gradient(at 0% 100%, rgba(52, 211, 153, 0.3) 0px, transparent 50%);
+            background-color: #f3f4f6;
+            filter: blur(60px); opacity: 0.6;
+        }
+
+        /* --- ESTILOS GLASS --- */
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .liquid-glass-dark {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* --- UTILIDADES --- */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Parallax para el Banner */
+        .parallax-bg {
+            background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        #cart-modal { transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1); }
+        .cart-open { transform: translateY(0%) !important; }
+        .cart-closed { transform: translateY(110%) !important; }
+    </style>
+</head>
+<body class="pb-32 antialiased text-gray-800">
+
+    <div class="mesh-background"></div>
+
+    <nav class="fixed w-[calc(100%-2rem)] left-4 right-4 z-50 top-4 rounded-full px-4 py-3 flex justify-between items-center liquid-glass transition-all duration-300 shadow-sm">
+        <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center">
+                <i class="fas fa-mug-hot text-xs"></i>
+            </span>
+            <span class="font-bold text-lg tracking-tight">Aroma</span>
+        </div>
+        <button onclick="shareApp()" class="w-9 h-9 rounded-full bg-black/5 flex items-center justify-center active:scale-95 transition">
+            <i class="fas fa-share text-sm text-gray-700"></i>
+        </button>
+    </nav>
+
+    <header class="relative w-full h-[55vh] parallax-bg flex items-end justify-center pb-10">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        
+        <div class="relative z-10 text-center px-6">
+            <span class="px-3 py-1 rounded-full border border-white/30 bg-white/10 backdrop-blur-md text-white text-[10px] uppercase tracking-widest font-bold mb-3 inline-block">
+                Est. 2024
+            </span>
+            <h1 class="text-4xl font-extrabold text-white leading-tight drop-shadow-lg mb-2">
+                Café Aroma
+            </h1>
+            <p class="text-gray-200 text-sm font-medium max-w-xs mx-auto">
+                Tostado artesanal. Espacios que inspiran.
+            </p>
+        </div>
+    </header>
+
+    <section class="mt-[-30px] relative z-20 px-4 mb-8">
+        <div class="flex space-x-4 justify-center overflow-x-auto hide-scrollbar pb-4">
+            
+            <div class="liquid-glass min-w-[240px] p-5 rounded-[1.5rem] flex flex-col items-center justify-center text-center h-32 relative overflow-hidden">
+                <div>
+                    <i class="fas fa-seedling text-amber-600 text-xl mb-2"></i>
+                    <h3 class="font-bold text-gray-900">Nuestro Origen</h3>
+                </div>
+                <p class="text-xs text-gray-600 font-medium">Granos seleccionados de Chiapas y Veracruz.</p>
+                <div class="absolute -right-4 -top-4 w-16 h-16 bg-amber-400/20 rounded-full blur-xl"></div>
+            </div>
+
+            <div onclick="window.location.href='#footer-info'" class="liquid-glass min-w-[200px] p-5 rounded-[1.5rem] flex flex-col items-center justify-center text-center h-32 cursor-pointer active:scale-95 transition">
+                <div>
+                    <i class="fas fa-map-marker-alt text-red-500 text-xl mb-2"></i>
+                    <h3 class="font-bold text-gray-900">Ubicación</h3>
+                </div>
+                <p class="text-xs text-gray-600 font-medium">Av. Reforma 123.<br>Ver mapa abajo.</p>
+            </div>
+
+            <div class="liquid-glass min-w-[180px] p-5 rounded-[1.5rem] flex flex-col items-center justify-center text-center h-32 bg-white/40">
+                <div>
+                    <i class="fas fa-wifi text-blue-500 text-xl mb-2"></i>
+                    <h3 class="font-bold text-gray-900">Servicios</h3>
+                </div>
+                <div class="flex gap-2 text-xs font-bold text-gray-500 justify-center">
+                    <span class="bg-white/50 px-2 py-1 rounded-md">WiFi</span>
+                    <span class="bg-white/50 px-2 py-1 rounded-md">A/C</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="sticky top-20 z-30 pb-4 pl-4 overflow-x-auto hide-scrollbar flex space-x-2" id="categories-container">
+        </div>
+
+    <main class="px-4 min-h-[50vh]" id="main-content">
+        <h2 class="font-bold text-xl mb-4 text-gray-900 pl-1">Menú</h2>
+        <div id="products-grid" class="grid grid-cols-1 gap-4 pb-4">
+            </div>
+    </main>
+
+    <footer id="footer-info" class="mx-4 mt-8 mb-24 liquid-glass-dark rounded-[2rem] p-8 text-center relative overflow-hidden">
+        <div class="relative z-10">
+            <h2 class="text-2xl font-bold mb-2">¿Dónde estamos?</h2>
+            <p class="text-gray-400 text-sm mb-6">El rincón perfecto para tus mañanas.</p>
+            
+            <div class="bg-white/10 rounded-xl p-4 mb-6 backdrop-blur-md border border-white/5">
+                <p class="font-bold text-white mb-1">Horarios</p>
+                <p class="text-gray-300 text-sm">Lunes a Viernes: 7:00 - 21:00</p>
+                <p class="text-gray-300 text-sm">Sábados y Domingos: 8:00 - 22:00</p>
+            </div>
+
+            <div class="flex justify-center gap-6">
+                <a href="#" class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center text-xl hover:bg-gray-200 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center text-xl hover:bg-gray-200 transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center text-xl hover:bg-gray-200 transition"><i class="fas fa-map-marked-alt"></i></a>
+            </div>
+        </div>
+        
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-tr from-indigo-900/50 to-purple-900/50 z-0"></div>
+    </footer>
+
+
+    <div id="bottom-bar" onclick="toggleCart()" class="fixed bottom-6 left-4 right-4 h-16 liquid-glass-dark rounded-[2rem] shadow-2xl flex justify-between items-center px-6 z-40 transform translate-y-32 transition-transform duration-500 cursor-pointer border border-white/10">
+        <div class="flex items-center gap-3">
+            <div class="bg-white text-black w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm" id="cart-count">0</div>
+            <div class="flex flex-col">
+                <span class="text-[10px] text-gray-400 uppercase tracking-widest">Total</span>
+                <span class="font-bold text-lg leading-none" id="mini-total">$0</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 font-bold text-sm">
+            Ver Pedido <i class="fas fa-chevron-up"></i>
+        </div>
+    </div>
+
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/40 z-50 hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm"></div>
+    <div id="cart-modal" class="fixed bottom-0 left-0 right-0 liquid-glass rounded-t-[2.5rem] z-[60] cart-closed max-h-[85vh] flex flex-col border-b-0">
+        <div class="p-6 border-b border-gray-200/50 flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-gray-900">Tu Pedido</h2>
+            <button onclick="toggleCart()" class="w-8 h-8 bg-gray-100/50 rounded-full text-gray-500 hover:bg-gray-200"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="overflow-y-auto p-6 flex-1 space-y-4" id="cart-items-container"></div>
+        <div class="p-6 bg-white/40 border-t border-white/60 backdrop-blur-xl pb-8">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-gray-600 font-medium">Total Final</span>
+                <span class="text-3xl font-extrabold text-gray-900" id="modal-total">$0.00</span>
+            </div>
+            <div class="bg-gray-100/50 p-1 rounded-xl flex mb-6">
+                <label class="flex-1 text-center py-2 rounded-lg bg-white shadow-sm text-sm font-bold cursor-pointer text-gray-800"><input type="radio" name="orderType" value="Para llevar" checked class="hidden">Para llevar</label>
+                <label class="flex-1 text-center py-2 rounded-lg text-sm font-bold text-gray-500 cursor-pointer hover:text-gray-800"><input type="radio" name="orderType" value="En mesa" class="hidden">En mesa</label>
+            </div>
+            <button onclick="sendOrder()" class="w-full bg-black text-white font-bold py-4 rounded-2xl shadow-lg active:scale-95 transition flex justify-center items-center gap-2 text-lg">
+                Enviar por WhatsApp <i class="fab fa-whatsapp"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-black/90 backdrop-blur-md text-white px-6 py-3 rounded-full shadow-2xl z-[70] translate-y-[-150px] transition-transform duration-500 flex items-center gap-3">
+        <i class="fas fa-check text-green-400"></i> <span class="text-sm font-bold">Agregado</span>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const DB = {
+            categories: ["Todos", "Calientes", "Fríos", "Postres", "Snacks"],
+            products: [
+                { id: 1, name: "Flat White", desc: "Doble espresso y leche fina.", price: 60, cat: "Calientes", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=400" },
+                { id: 2, name: "Iced Latte", desc: "Con leche de almendras.", price: 75, cat: "Fríos", img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=400" },
+                { id: 3, name: "Lemon Pie", desc: "Merengue suizo casero.", price: 65, cat: "Postres", img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=400" },
+                { id: 4, name: "Affogato", desc: "Helado de vainilla y espresso.", price: 80, cat: "Postres", img: "https://images.unsplash.com/photo-1594631252845-d9b502b846e1?w=400" },
+                { id: 5, name: "Club Sandwich", desc: "Pollo, tocino y aguacate.", price: 120, cat: "Snacks", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400" },
+                { id: 6, name: "Cold Brew", desc: "Maceración de 24 horas.", price: 70, cat: "Fríos", img: "https://images.unsplash.com/photo-1461023058943-48dbf945da5d?w=400" }
+            ]
+        };
+
+        // --- LOGIC ---
+        let cart = {}; 
+        let activeCategory = "Todos";
+        
+        document.addEventListener("DOMContentLoaded", () => { renderCategories(); renderProducts("Todos"); });
+
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            container.innerHTML = DB.categories.map(cat => `
+                <button onclick="setCategory('${cat}')" 
+                    class="px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all duration-300 backdrop-blur-md ${activeCategory === cat ? 'bg-black text-white shadow-lg' : 'bg-white/40 text-gray-600 border border-white/40'}">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            const grid = document.getElementById('products-grid');
+            grid.style.opacity = '0'; grid.style.transform = 'translateY(10px)';
+            setTimeout(() => { renderProducts(cat); grid.style.opacity = '1'; grid.style.transform = 'translateY(0)'; }, 200);
+        }
+
+        function renderProducts(filter) {
+            const container = document.getElementById('products-grid');
+            const filtered = filter === "Todos" ? DB.products : DB.products.filter(p => p.cat === filter);
+            
+            container.innerHTML = filtered.map((p, index) => `
+                <div class="liquid-glass rounded-[2rem] p-3 flex gap-4 fade-in-up items-center relative group" style="animation-delay: ${index * 0.05}s">
+                    <img src="${p.img}" class="w-24 h-24 rounded-2xl object-cover shadow-sm flex-shrink-0" alt="${p.name}">
+                    <div class="flex-1 min-w-0 py-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-bold text-gray-900 text-[15px] truncate pr-2">${p.name}</h3>
+                            <span class="font-extrabold text-gray-900">$${p.price}</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1 mb-3 line-clamp-1">${p.desc}</p>
+                        <button onclick="addToCart(${p.id})" class="text-xs font-bold bg-black text-white px-4 py-2 rounded-full active:scale-95 transition shadow-lg shadow-black/20">
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) { cart[id] = (cart[id] || 0) + 1; updateCartUI(); showToast(); }
+        function removeFromCart(id) { if (cart[id]) { cart[id]--; if(cart[id] <= 0) delete cart[id]; } updateCartUI(); renderCartItems(); }
+        
+        function updateCartUI() {
+            let totalQty = 0; let totalPrice = 0;
+            for (const [id, qty] of Object.entries(cart)) { const p = DB.products.find(x => x.id == id); if(p) { totalQty += qty; totalPrice += p.price * qty; }}
+            document.getElementById('cart-count').innerText = totalQty;
+            document.getElementById('mini-total').innerText = '$' + totalPrice;
+            document.getElementById('modal-total').innerText = '$' + totalPrice.toFixed(2);
+            
+            const bottomBar = document.getElementById('bottom-bar');
+            if (totalQty > 0) bottomBar.classList.remove('translate-y-32'); 
+            else { bottomBar.classList.add('translate-y-32'); if(!document.getElementById('cart-modal').classList.contains('cart-closed')){ toggleCart(); }}
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal'); const overlay = document.getElementById('cart-overlay');
+            if (modal.classList.contains('cart-closed')) { renderCartItems(); modal.classList.remove('cart-closed'); modal.classList.add('cart-open'); overlay.classList.remove('hidden'); setTimeout(()=>overlay.classList.remove('opacity-0'),10); document.body.style.overflow='hidden'; } 
+            else { modal.classList.remove('cart-open'); modal.classList.add('cart-closed'); overlay.classList.add('opacity-0'); setTimeout(()=>overlay.classList.add('hidden'),300); document.body.style.overflow='auto'; }
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container'); const ids = Object.keys(cart);
+            if (ids.length === 0) { container.innerHTML = '<div class="text-center py-10 text-gray-400">Carrito vacío</div>'; return; }
+            container.innerHTML = ids.map(id => { const p = DB.products.find(x => x.id == id); const qty = cart[id]; return `
+                <div class="flex items-center gap-4 pb-4 border-b border-gray-100/50 last:border-0">
+                    <img src="${p.img}" class="w-14 h-14 rounded-xl object-cover">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-gray-900">${p.name}</h4>
+                        <p class="text-xs text-gray-500">$${p.price} x ${qty}</p>
+                    </div>
+                    <div class="flex items-center bg-gray-100 rounded-lg px-2 py-1 gap-3">
+                        <button onclick="removeFromCart(${p.id})" class="font-bold w-6 text-gray-500">-</button>
+                        <span class="font-bold text-sm text-gray-900">${qty}</span>
+                        <button onclick="addToCart(${p.id}); renderCartItems()" class="font-bold w-6 text-gray-900">+</button>
+                    </div>
+                </div>`; }).join('');
+        }
+
+        function showToast() { const t = document.getElementById('toast'); t.classList.remove('translate-y-[-150px]'); setTimeout(() => t.classList.add('translate-y-[-150px]'), 2000); }
+        
+        function shareApp() {
+            if (navigator.share) navigator.share({ title: 'Café Aroma', url: window.location.href });
+            else alert('Enlace copiado');
+        }
+
+        function sendOrder() {
+            const type = document.querySelector('input[name="orderType"]:checked').value;
+            let msg = `Hola! Quiero un pedido *${type}*:%0A`;
+            let total = 0;
+            for (const [id, qty] of Object.entries(cart)) { 
+                const p = DB.products.find(x => x.id == id); 
+                const sub = p.price * qty; total += sub; 
+                msg += `- ${qty}x ${p.name} ($${sub})%0A`; 
+            }
+            msg += `%0ATotal: *$${total}*`;
+            window.open(`https://wa.me/5215512345678?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
